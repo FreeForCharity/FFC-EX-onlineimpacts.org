@@ -35,8 +35,13 @@ describe('Policy page metadata', () => {
     expect((meta.description as string).length).toBeGreaterThan(0)
   })
 
-  it.each(pages)('$name title should contain Free For Charity', ({ meta }) => {
-    expect(meta.title).toContain('Free For Charity')
+  // The cookie, terms and privacy pages speak for the charity; the others are
+  // Free For Charity's own policies.
+  const charityPages = ['Cookie Policy', 'Terms of Service', 'Privacy Policy']
+  it.each(pages)('$name title should name the organization it speaks for', ({ name, meta }) => {
+    expect(meta.title).toContain(
+      charityPages.includes(name) ? 'Online Impacts' : 'Free For Charity'
+    )
   })
 })
 
