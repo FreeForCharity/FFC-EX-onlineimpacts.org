@@ -165,11 +165,9 @@ export const siteConfig: SiteConfig = {
     'Online Impacts, a nonprofit that built websites and offered free tech help to other nonprofits, is now part of Free For Charity. Nonprofits it hosted or developed for can migrate to Free For Charity.',
   shortDescription:
     'Online Impacts is now part of Free For Charity. Nonprofits it hosted or developed for can migrate to Free For Charity.',
-  // No custom domain is configured yet (this migration phase serves the
-  // default GitHub Pages URL — see public/CNAME, intentionally absent).
-  // Bare origin ONLY: the GitHub Pages subpath is supplied separately by
-  // NEXT_PUBLIC_BASE_PATH via sitePath()/assetPath().
-  url: 'https://freeforcharity.github.io',
+  // Must match public/CNAME (the drift check holds them together). Bare
+  // origin ONLY: any base path is supplied by NEXT_PUBLIC_BASE_PATH.
+  url: 'https://onlineimpacts.org',
   twitterHandle: '',
   // Free For Charity's public contact (freeforcharity.org), which now owns
   // Online Impacts' former relationships.
